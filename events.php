@@ -1,4 +1,3 @@
-
 <?php
 declare(strict_types=1);
 require __DIR__ . "/includes/functions.php";
@@ -23,7 +22,7 @@ $shown = array_filter($events, function (array $ev) use ($category, $when, $q, $
         return false;
     }
     if ($when === "past" && $ev["date"] >= $today) {
-        return false;
+              return false;
     }
     if ($q !== "" && stripos($ev["title"] . " " . $ev["place"], $q) === false) {
         return false;
@@ -71,7 +70,7 @@ require __DIR__ . "/includes/header.php";
     <select id="category" name="category">
       <option value="">All</option>
       <?php foreach (CATEGORIES as $c): ?>
-        <option value="<?= e($c) ?>"<?= $c === $category ? " selected" : "" ?>><?= e($c) ?></option>
+                <option value="<?= e($c) ?>"<?= $c === $category ? " selected" : "" ?>><?= e($c) ?></option>
       <?php endforeach; ?>
     </select>
   </div>
@@ -93,18 +92,18 @@ require __DIR__ . "/includes/header.php";
   <tr><th>Poster</th><th>Title</th><th>Category</th><th>Date</th><th>Place</th><th>Seats</th><th></th></tr>
   <?php foreach ($shown as $ev): ?>
     <tr class="<?= $ev["date"] < $today ? "past" : "" ?>">
-      <td><?php if (!empty($ev["poster"])): ?>
+      <?php if (!empty($ev["poster"])): ?>
           <img class="thumb" src="uploads/<?= e(basename((string) $ev["poster"])) ?>" alt="Poster of <?= e($ev["title"]) ?>">
-        <?php endif; ?></td>
+        <?php endif; ?>
       <td><strong><?= e($ev["title"]) ?></strong><br><small><?= e($ev["description"]) ?></small></td>
       <td><span class="tag"><?= e($ev["category"]) ?></span></td>
       <td><?= e(formatDate($ev["date"])) ?></td>
       <td><?= e($ev["place"]) ?></td>
       <td><?= (int) $ev["seats"] ?></td>
-      <td><form method="post" action="delete.php" onsubmit="return confirm('Delete this event?');">
+      <form method="post" action="delete.php" onsubmit="return confirm('Delete this event?');">
           <input type="hidden" name="id" value="<?= (int) $ev["id"] ?>">
           <button type="submit" class="danger">Delete</button>
-        </form></td>
+        </form>
     </tr>
   <?php endforeach; ?>
   <?php if (count($shown) === 0): ?>

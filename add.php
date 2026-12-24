@@ -1,4 +1,3 @@
-
 <?php
 declare(strict_types=1);
 require __DIR__ . "/includes/functions.php";
@@ -22,8 +21,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     if (!in_array($old["category"], CATEGORIES, true)) {
         $errors[] = "Choose a category from the list.";
     }
- 
-    $date = DateTimeImmutable::createFromFormat("!Y-m-d", $old["date"]);
+        $date = DateTimeImmutable::createFromFormat("!Y-m-d", $old["date"]);
     if (!$date || $date->format("Y-m-d") !== $old["date"]) {
         $errors[] = "Date must be a real date in the form YYYY-MM-DD.";
     } elseif ($date < new DateTimeImmutable("today")) {
@@ -64,7 +62,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     }
  
-  if (count($errors) === 0 && $poster !== null && !move_uploaded_file($file["tmp_name"], UPLOAD_DIR . $poster)) {
+    if (count($errors) === 0 && $poster !== null && !move_uploaded_file($file["tmp_name"], UPLOAD_DIR . $poster)) {
         $errors[] = "The poster could not be saved on the server.";
         $poster = null;
     }
@@ -88,8 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $errors[] = "The event could not be saved. Try again later.";
     }
 }
- 
-$pageTitle = "Add event";
+ $pageTitle = "Add event";
 require __DIR__ . "/includes/header.php";
 ?>
 <h2>Add an event</h2>
@@ -132,7 +129,7 @@ require __DIR__ . "/includes/header.php";
   <label for="description">Description (up to 300 characters)</label>
   <textarea id="description" name="description" rows="3"><?= e($old["description"]) ?></textarea>
  
-<label for="poster">Poster image (optional, JPG, PNG or WEBP, up to 1 MB)</label>
+  <label for="poster">Poster image (optional, JPG, PNG or WEBP, up to 1 MB)</label>
   <input id="poster" name="poster" type="file" accept="image/jpeg,image/png,image/webp">
  
   <button type="submit">Save event</button>

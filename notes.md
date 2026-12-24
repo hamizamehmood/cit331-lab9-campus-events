@@ -1,7 +1,7 @@
 # Lab 9 notes
  
 
-Task 1: Arrays
+## Task 1: Arrays
 1. What does unset() leave behind in the keys of an indexed array?
 
 unset() removes an element but does not renumber the remaining keys. The original key numbers stay the same.
@@ -33,7 +33,7 @@ usort() needs a comparison function as its second argument to decide the sorting
 Because both store a list of records containing key-value pairs. In PHP, each record is an associative array, while JSON stores each record as an object. This makes it easy to convert JSON into PHP arrays using json_decode().
 
 
-Task 2: Storage
+## Task 2: Storage
 1. What does LOCK_EX do and why does a web application need it?
 
 LOCK_EX locks the file while data is being written. It makes sure two visitors do not write to the file at the same time. This helps prevent data from getting mixed up or lost.
@@ -60,7 +60,7 @@ The test page printed:
 
 Both visitors might write to the file at the same time. Their data could overwrite each other, causing some events to be lost or the file to become damaged.
 
-Task 3: List
+## Task 3: List
 Filter results
 Address	Events shown
 category=Workshop	2
@@ -87,7 +87,7 @@ The array contains only safe, approved messages. It prevents visitors from displ
 - array_count_values() – counts events in each category.
 - count() – counts events and categories.
 
-Task 4: add
+## Task 4: add
 1. What is Post-Redirect-Get and which problem does it solve?
 
 Post-Redirect-Get means after submitting a form, the server redirects the user to another page. It prevents the same form from being submitted again when the user refreshes the page, avoiding duplicate events.
@@ -107,3 +107,27 @@ The message was: "Choose a category from the list."
 5. Where should text be escaped: when it is saved or when it is printed? Why?
 
 Text should be escaped when it is printed, not when it is saved. This keeps the original data unchanged and prevents harmful HTML or JavaScript from running on the page.
+
+# Status codes
+Address	Status	What the page shows
+events.php	200	Events list opens successfully.
+delete.php (typed in address bar)	405	Method Not Allowed. It says to use the Delete button.
+nonexistent.php	404	Page not found.
+data/events.json	403	Access forbidden. The file cannot be opened directly.
+export.php	200	CSV file downloads.
+
+## Task 5: delete and export
+1. Why must delete use POST?
+
+Delete must use POST because it changes data. GET requests can be opened accidentally by browsers or crawlers. POST makes accidental deletion less likely.
+
+2. What do the two headers in export.php do?
+- Content-Type tells the browser that the file is CSV.
+- Content-Disposition tells the browser to download the file with a filename.
+3. Why does delete.php use basename() before unlink()?
+
+basename() removes directory paths from the filename. It prevents users from trying to delete files outside the uploads folder.
+
+4. What does fputcsv do for a value that contains a comma?
+
+fputcsv() puts the value in the correct CSV format, using quotes when needed. This keeps the comma inside one cell instead of separating it into two columns.

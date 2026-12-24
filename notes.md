@@ -59,3 +59,30 @@ The test page printed:
 5. What would happen to the data if two visitors saved at the same instant without a lock?
 
 Both visitors might write to the file at the same time. Their data could overwrite each other, causing some events to be lost or the file to become damaged.
+
+Task 3: List
+Filter results
+Address	Events shown
+category=Workshop	2
+when=upcoming	4
+when=past	2
+q=lab	3
+category=Talk&when=past	0
+1. What does use ($category, $when, $q, $today) do in the filter function?
+
+It allows the filter function to use these four variables from outside the function. This helps it check the category, date, search word and today's date for each event.
+
+2. Why is the date compared as a string ("2027-01-12" < "2027-02-01") and why does this work?
+
+Dates are written in YYYY-MM-DD format. In this format, the year comes first, then the month, then the day. So PHP can compare the dates as strings in the correct order.
+
+3. Why are the flash messages looked up in an array instead of printed?
+
+The array contains only safe, approved messages. It prevents visitors from displaying harmful HTML or JavaScript by entering their own message in the URL.
+
+4. Which array functions calculate the statistics?
+- array_filter() – gets only upcoming events.
+- array_column() – gets a specific column, such as seats or categories.
+- array_sum() – calculates the total number of seats.
+- array_count_values() – counts events in each category.
+- count() – counts events and categories.
